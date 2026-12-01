@@ -142,6 +142,16 @@ The historical review page also has:
 - **Date pickers** — custom From/To range
 - **Habit focus dropdown** — switch between All Habits and Single Habit mode
 
+## Where Personal Data Lives
+
+`data/habits.json` and `data/week_review_config.json` are gitignored. By default the app reads and writes them in the repo's `data/` folder. To keep them somewhere else (e.g. a synced cloud folder), set `HABIT_TRACKER_DATA_DIR`:
+
+```bash
+export HABIT_TRACKER_DATA_DIR="$HOME/path/to/habit-data"
+```
+
+The `*.example.json` files always come from the repo's `data/` folder.
+
 ## Data Format
 
 `data/habits.json` is keyed by date, each value a map of habit names to booleans:

@@ -10,6 +10,7 @@ the functions here and let this module handle it.
 """
 
 import json
+import os
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -18,11 +19,14 @@ import streamlit as st
 from ui.auth import is_authenticated
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
-_DATA_DIR = _REPO_ROOT / "data"
+_EXAMPLES_DIR = _REPO_ROOT / "data"
+# Where personal (gitignored) data lives. Override with HABIT_TRACKER_DATA_DIR;
+# defaults to the repo's data/ folder.
+_DATA_DIR = Path(os.environ.get("HABIT_TRACKER_DATA_DIR") or _EXAMPLES_DIR).expanduser()
 _LOCAL_HABITS = _DATA_DIR / "habits.json"
-_EXAMPLE_HABITS = _DATA_DIR / "habits.example.json"
+_EXAMPLE_HABITS = _EXAMPLES_DIR / "habits.example.json"
 _LOCAL_WEEK_REVIEW_CONFIG = _DATA_DIR / "week_review_config.json"
-_EXAMPLE_WEEK_REVIEW_CONFIG = _DATA_DIR / "week_review_config.example.json"
+_EXAMPLE_WEEK_REVIEW_CONFIG = _EXAMPLES_DIR / "week_review_config.example.json"
 
 _HABITS_FILENAME = "habits.json"
 _WEEK_REVIEW_CONFIG_FILENAME = "week_review_config.json"
